@@ -1,0 +1,85 @@
+.list-container {
+    padding: 50px;
+    background-color: #05070a;
+    min-height: 100vh;
+}
+
+.list-title{
+    color:  #00e5ff;
+    text-shadow: 0 0 10px rgba(0, 259, 255, 0.7);
+    margin-bottom: 30px;
+
+}
+.table-wrapper {
+  background: rgba(17, 25, 40, 0.75);
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+  overflow: hidden;
+}
+
+.table-header, .table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 20px;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  color: white;
+}
+
+.table-header { font-weight: bold; background: #0f172a; }
+
+.p-diff.easy { color: #22c55e; }
+.p-diff.medium { color: #eab308; }
+
+.solve-btn {
+  background: #00e5ff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Problem Page Layout */
+.solve-layout {
+  display: flex;
+  height: 100vh;
+  background: #05070a;
+}
+
+.description-pane {
+  width: 40%;
+  padding: 30px;
+  border-right: 2px solid #1e293b;
+  overflow-y: auto;
+  color: white;
+}
+
+.editor-pane {
+  width: 600px;
+}
+
+.example-box {
+  background: #111827;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.editor-controls {
+  padding: 10px 20px;
+  background: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #94a3b8;
+}
+
+.run-code-btn {
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
