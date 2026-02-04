@@ -1,73 +1,46 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { problems } from '../data/problemData.js'; 
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import './ProblemStyle.css';
 
 const ProblemList = () => {
+  const [problems, setProblems] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/problems")
+      .then(res => res.json())
+      .then(data => {
+        setProblems(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <h2>Loading problems...</h2>;
+
   return (
-    <div className="list-container">
-      <h1 className="list-title">DSA Problem Set</h1>
-      <div className="table-wrapper">
-        <div className="table-header">
-          <span>Title</span>
-          <span>Difficulty</span>
-          <span>Action</span>
+    <div className="problem-list">
+      <h1>Problems</h1>
+
+      {problems.map(problem => (
+        <div key={problem._id} className="problem-card">
+          <h3>{problem.title}</h3>
+          <p>{problem.description}</p>
+          <span>{problem.difficulty}</span>
+
+          <Link to={`/problems/${problem._id}`}>
+            Solve →
+          </Link>
         </div>
-        {problems && problems.map((problem) => (
-          <div key={problem.id} className="table-row">
-            <span className="p-title">{problem.title}</span>
-            <span className={`p-diff ${problem.difficulty ? problem.difficulty.toLowerCase() : ''}`}>
-              {problem.difficulty}
-            </span>
-            <Link to={`/solve/${problem.id}`}>
-              <button className="solve-btn">Solve</button>
-            </Link>
-          </div>
-        ))}
-      </div>
+      ))}
     </div>
   );
 };
+
 export default ProblemList;
 
 
 
-
-
-// import React from 'react';
-// import { Link } from 'react-router-dom';
-
-// import { problems } from '../data/problemData.js'; 
-// import './ProblemStyle.css';
-
-// const ProblemList = () => {
-//   return (
-//     <div className="list-container">
-//       <h1 className="list-title">DSA Problem Set</h1>
-      
-//       <div className="table-wrapper">
-//         {/* Header Section */}
-//         <div className="table-header">
-//           <span>Title</span>
-//           <span>Difficulty</span>
-//           <span>Action</span>
-//         </div>
-
-//         {/* Problems Mapping Section */}
-//         {problems && problems.map((problem) => (
-//           <div key={problem.id} className="table-row">
-//             <span className="p-title">{problem.title}</span>
-//             <span className={`p-diff ${problem.difficulty ? problem.difficulty.toLowerCase() : ''}`}>
-//               {problem.difficulty}
-//             </span>
-//             <Link to={`/solve/${problem.id}`}>
-//               <button className="solve-btn">Solve</button>
-//             </Link>
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default ProblemList;

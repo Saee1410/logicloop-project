@@ -9,6 +9,7 @@ import ProblemPage from './pages/ProblemPage';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
+ 
 function App() {
   return (
     <Router>
@@ -28,6 +29,10 @@ function App() {
           <Route path="/problems" element={<ProblemList />} /> 
 
           <Route path="/solve/:problemId" element={<ProblemPage />} />
+
+         
+
+          
         </Routes>
       </div>
       <Footer />
