@@ -41,16 +41,16 @@ body{
   
   /* Typing logic */
   display: inline-block;
-  overflow: hidden;         /* Text baher disnar nahi */
-  white-space: nowrap;      /* Text ekach line madhe rahel */
-  /* border-right: 4px solid var(--neon-blue); Cursor sathi line */
+  overflow: hidden;         
+  white-space: nowrap;     
   
-  /* Animation: 3sec madhe type hoil */
+  
+  /* Animation:  in 3sec */
   animation: 
     typing 3s steps(18, end) forwards, 
     blink 0.8s infinite;
   
-  width: 0; /* Suruvatila width zero asel */
+  width: 0; 
 }
 
 /* Ek-ek letter baher yenyasathi width 0 te 100% kara */
@@ -59,33 +59,6 @@ body{
   to { width: 100%; }
 }
 
-/* Cursor blink honyasathi */
-/* @keyframes blink {
-  50% { border-color: transparent; }
-} */
-
-/* .hero-title{
-  font-size: 4.2rem;
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 20px;
-  color: var(--neon-blue);
-  letter-spacing: -2px;
-
-  /* Animation: 3sec madhe type hoil aani cursor blink karel */
-  /* animation:
-    typing 3s steps(18, end) forwards,
-    blink  0.8s infinite;
-}
-
-@keyframes typing {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-@keyframes blink {
-  50% { border-color: transparent; }
-}  */
 
 .hero-subtitle {
   font-size: 1.4rem;

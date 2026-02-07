@@ -2,10 +2,11 @@ const express = require('express');
 const router = express.Router();
 const Problem = require('../models/Problem');
 
+
 // GET all problems
 router.get('/', async (req, res) => {
     try {
-        const problems = await Problem.find(); // MongoDB se sab problems fetch
+        const problems = await Problem.find({}, 'title difficulty'); 
         res.json(problems);
     } catch (err) {
         res.status(500).json({ message: err.message });

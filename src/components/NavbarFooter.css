@@ -22,7 +22,7 @@
   width: 50px !important;
   height: 50px !important;
   display: inline-block !important;
-  /* background-color: red; तात्पुरतं लाल बॅकग्राउंड देऊन बघा इमेजची जागा दिसतेय का */
+  
 }
 .nav-logo {
   font-size: 1.5rem;
@@ -48,11 +48,23 @@
 
 .nav-menu a:hover { color: #58a6ff; }
 
-.login-btn { 
+/* .login-btn { 
     color: white;
      text-decoration: none; 
      margin-right: 15px;
-     }
+     } */
+
+     .nav-auth, .nav-buttons {
+  display: flex !important;   
+  flex-direction: row;      
+  align-items: center;        
+  gap: 15px;                  
+}
+
+
+.nav-auth {
+  justify-content: flex-end;  
+}
 
 .signup-btn {
   background: #238636;
@@ -62,6 +74,23 @@
   text-decoration: none;
   font-weight: bold;
 }
+.login-btn, .logout-btn {
+  background: #58a6ff;
+  color: black;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+  
+
+  display: inline-flex; 
+  white-space: nowrap; 
+}
+
+.login-btn:hover { background: #b20710; }
 
 .footer{
     background-color: #0d1117;

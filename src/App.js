@@ -28,11 +28,11 @@ function App() {
 
           <Route path="/problems" element={<ProblemList />} /> 
 
-          <Route path="/solve/:problemId" element={<ProblemPage />} />
+          <Route path="/problem/:id" element={<ProblemPage />} />
 
          
 
-          
+          ā
         </Routes>
       </div>
       <Footer />

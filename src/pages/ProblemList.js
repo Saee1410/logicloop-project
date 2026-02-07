@@ -1,46 +1,71 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import './ProblemStyle.css';
 
 const ProblemList = () => {
   const [problems, setProblems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
+    // Fetch data from backend API
     fetch("http://localhost:5000/api/problems")
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         setProblems(data);
         setLoading(false);
       })
-      .catch(err => {
-        console.error(err);
+      .catch((err) => {
+        console.error("Error fetching problems:", err);
         setLoading(false);
       });
   }, []);
 
-  if (loading) return <h2>Loading problems...</h2>;
+  const handleSolveClick = (problemId) => {
+    const token = localStorage.getItem("token");
+    if(token) {
+      navigate(`/problem/${problemId}`);
+    } else {
+      alert("Please login first to solve problems! 😊");
+      navigate("/login");
+    }
+  }
+
+  if (loading) return <div className="loader">Loading...</div>;
 
   return (
-    <div className="problem-list">
-      <h1>Problems</h1>
-
-      {problems.map(problem => (
-        <div key={problem._id} className="problem-card">
-          <h3>{problem.title}</h3>
-          <p>{problem.description}</p>
-          <span>{problem.difficulty}</span>
-
-          <Link to={`/problems/${problem._id}`}>
-            Solve →
-          </Link>
-        </div>
-      ))}
+    <div className="problem-list-container">
+      <h1 className="main-heading">Explore Problems</h1>
+      <div className="table-container">
+        <table className="problem-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Difficulty</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {problems.map((problem) => (
+              <tr key={problem._id}>
+                <td className="problem-title">{problem.title}</td>
+                <td>
+                  <span className={`diff-badge ${problem.difficulty.toLowerCase()}`}>
+                    {problem.difficulty}
+                  </span>
+                </td>
+                <td>
+                  <button className="solve-link" onClick={() => handleSolveClick(problem._id)}>
+                    Solve →
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
 
 export default ProblemList;
-
-
-

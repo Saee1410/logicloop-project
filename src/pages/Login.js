@@ -23,9 +23,9 @@ const Login = () => {
 
       if (res.ok) {
         alert("Login Successful 🎉");
-        // token localStorage me save (future use)
+      
         localStorage.setItem("token", data.token);
-        navigate("/"); // ya dashboard
+        navigate("/"); 
       } else {
         alert(data.message || "Login failed");
       }

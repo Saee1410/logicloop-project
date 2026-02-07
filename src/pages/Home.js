@@ -16,7 +16,7 @@ const Home = () => {
     audio.currentTime = 0;
     audio.play().catch(error => {
       console.log(
-        "Sound play karne ka try kiya, par browser ne block kar diya. Pehle screen par click karo!",
+        "Sound play!",
         error
       );
     });
